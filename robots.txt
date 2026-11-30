@@ -9,4 +9,4 @@ Allow: /
 Disallow: /assets/lang/
 Disallow: /*lang=kk
 
-Sitemap: https://songokura.github.io/tasconstruction/sitemap.xml
+Sitemap: https://tas-construction.kz/sitemap.xml
