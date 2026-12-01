@@ -2,6 +2,57 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtm.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSS3LV6B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  /* Конверсия: Интерактивные номера телефонов (клик по tel:) */
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') { window.location = url; }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18606300078/E_m7CKHy_8IdEK63lqhF',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': callback
+    });
+    return false;
+  }
+
+  /* Конверсия: Контакт (клик по WhatsApp) */
+  function gtag_report_contact() {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18606300078/aGRWCLDsgMMdEK63lqhF',
+      'value': 1.0,
+      'currency': 'USD'
+    });
+  }
+
+  /* Конверсия: Отправка формы для потенциальных клиентов */
+  function gtag_report_lead_form() {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18606300078/NIjPCMLygMMdEK63lqhF',
+      'value': 1.0,
+      'currency': 'USD'
+    });
+  }
+
+  /* клики tel / WhatsApp по всей странице -> конверсии; без preventDefault:
+     tel: не выгружает страницу, wa.me открывается в новой вкладке */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+    if (!a) return;
+    if (a.getAttribute('href').indexOf('tel:') === 0) {
+      gtag('event', 'conversion', { 'send_to': 'AW-18606300078/E_m7CKHy_8IdEK63lqhF', 'value': 1.0, 'currency': 'USD' });
+    } else {
+      gtag_report_contact();
+    }
+  });
+</script>
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="meta.title">Ремонт под ключ в Алматы по дизайн-проекту - Tas Construction Group</title>
@@ -28,7 +79,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&family=Onest:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/video/kitchen-poster.webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="assets/photos/hero-pc-1920.webp" imagesrcset="assets/photos/hero-pc-1920.webp 1920w, assets/photos/hero-pc-2560.webp 2560w" imagesizes="100vw" media="(min-width:761px)">
-<link rel="stylesheet" href="styles.css?v=20261130-1">
+<link rel="stylesheet" href="styles.css?v=20261201-1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tas Construction Group","legalName":"ТОО «TAS Construction Group»","url":"https://tas-construction.kz/","image":"https://tas-construction.kz/assets/og-image.jpg","logo":"https://tas-construction.kz/assets/logo/tcq-logo.svg","telephone":"+77777774969","email":"Erma87@mail.ru","foundingDate":"2015","priceRange":"от 60 000 ₸/м²","address":{"@type":"PostalAddress","streetAddress":"ул. Навои, 37/5","addressLocality":"Алматы","addressCountry":"KZ"},"areaServed":"Алматы","sameAs":["https://tcq.kz/"]}
 </script>
@@ -440,6 +491,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="script.js?v=20261130-1" defer></script>
+<script src="script.js?v=20261201-1" defer></script>
 </body>
 </html>

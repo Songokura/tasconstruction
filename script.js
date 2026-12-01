@@ -249,6 +249,7 @@ form.addEventListener('submit',function(e){
   var area=f.area.value.trim();
   var text=tr('wa.form').replace('{type}',f.type.options[f.type.selectedIndex].text)
     .replace('{area}',area?tr('wa.area').replace('{n}',area):'').replace('{name}',f.name.value.trim()).replace('{phone}',f.phone.value.trim());
+  if(typeof w.gtag_report_lead_form==='function'){try{w.gtag_report_lead_form()}catch(err){}}
   w.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank','noopener');
   $('#formOk').hidden=false;
 });
